@@ -35,8 +35,12 @@ git push -u origin main
 1. Go to [Vercel Dashboard](https://vercel.com/dashboard).
 2. Click **"Add New..."** -> **"Project"**.
 3. Import your GitHub repository.
-4. Vercel will auto-detect **Vite**.
-5. Click **"Deploy"**.
+4. **CRITICAL STEP:** In the "Configure Project" screen, look for **"Root Directory"**.
+   - Click "Edit".
+   - Select the `sp` folder (or type `sp`).
+   - This is required because your code is inside the `sp` subfolder, not the root.
+5. Vercel will then auto-detect **Vite**.
+6. Click **"Deploy"**.
 
 ### Option B: Via Vercel CLI
 
