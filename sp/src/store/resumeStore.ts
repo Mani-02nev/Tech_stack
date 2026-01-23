@@ -1,14 +1,15 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { type ResumeData, type TemplateType, type ATSResult, type JDMatchResult } from '../types';
+import { type ResumeData, type TemplateType, type ATSResult, type JDMatchResult, type ResumeDocument, type SectionType, type PageType } from '../types';
 
 interface ResumeState {
     resumeData: ResumeData;
+    document: ResumeDocument; // New Layout Model
     template: TemplateType;
     atsResult: ATSResult | null;
     jdMatch: JDMatchResult | null;
 
-    // Actions
+    // Content Actions
     updatePersonalInfo: (info: Partial<ResumeData['personalInfo']>) => void;
     addExperience: (exp: Omit<ResumeData['experience'][0], 'id'>) => void;
     updateExperience: (id: string, exp: Partial<ResumeData['experience'][0]>) => void;
@@ -22,14 +23,13 @@ interface ResumeState {
     setSkills: (skills: string[]) => void;
     addSkill: (skill: string) => void;
     removeSkill: (skill: string) => void;
-
-    // New Actions
     setCertifications: (certs: string[]) => void;
     setLanguages: (langs: string[]) => void;
     setAwards: (awards: string[]) => void;
     setInterests: (interests: string[]) => void;
     setVolunteer: (volunteer: ResumeData['volunteer']) => void;
 
+    // Meta Actions
     setTemplate: (template: TemplateType) => void;
     setRole: (role: string) => void;
     setATSResult: (result: ATSResult) => void;
@@ -39,7 +39,46 @@ interface ResumeState {
     addCustomSection: (title: string) => void;
     updateCustomSection: (id: string, content: string) => void;
     removeCustomSection: (id: string) => void;
+
+    // Layout Actions (New)
+    setDocument: (doc: ResumeDocument) => void;
+    addSectionToPage: (pageIndex: number, type: SectionType) => void;
+    moveSection: (fromPageIndex: number, toPageIndex: number, dragIndex: number, hoverIndex: number) => void;
+    removeSectionFromPage: (pageIndex: number, sectionId: string) => void;
 }
+
+const initialDocument: ResumeDocument = {
+    templateId: 'professional',
+    globalStyles: {
+        fontFamily: 'Inter',
+        fontSize: '10pt',
+        accentColor: '#10B981', // Gamma Green
+        lineHeight: 1.5,
+        sectionSpacing: 24
+    },
+    pages: [
+        {
+            pageIndex: 0,
+            pageType: 'PRIMARY',
+            sections: [
+                { id: '1', type: 'personal-info' },
+                { id: '2', type: 'summary' },
+                { id: '3', type: 'experience' },
+                { id: '4', type: 'skills' }
+            ]
+        },
+        {
+            pageIndex: 1,
+            pageType: 'CONTINUATION',
+            sections: [
+                { id: '5', type: 'projects' },
+                { id: '6', type: 'education' },
+                { id: '7', type: 'certifications' },
+                { id: '8', type: 'languages' } // Moved here for demonstration
+            ]
+        }
+    ]
+};
 
 const initialState: ResumeData = {
     role: 'professional',
@@ -104,6 +143,7 @@ export const useResumeStore = create<ResumeState>()(
     persist(
         (set) => ({
             resumeData: initialState,
+            document: initialDocument,
             template: 'professional',
             atsResult: null,
             jdMatch: null,
@@ -250,7 +290,7 @@ export const useResumeStore = create<ResumeState>()(
             })),
             setATSResult: (atsResult) => set({ atsResult }),
             setJDMatch: (jdMatch) => set({ jdMatch }),
-            resetResume: () => set({ resumeData: initialState, atsResult: null, jdMatch: null }),
+            resetResume: () => set({ resumeData: initialState, atsResult: null, jdMatch: null, document: initialDocument }),
             importResume: (resumeData) => set({ resumeData }),
 
             addCustomSection: (title) => set((state) => ({
@@ -278,6 +318,43 @@ export const useResumeStore = create<ResumeState>()(
                     customSections: (state.resumeData.customSections || []).filter(s => s.id !== id)
                 }
             })),
+
+            // Layout Implementation
+            setDocument: (doc) => set({ document: doc }),
+
+            addSectionToPage: (pageIndex, type) => set((state) => {
+                const newPages = [...state.document.pages];
+                const targetPage = newPages.find(p => p.pageIndex === pageIndex);
+                if (targetPage) {
+                    targetPage.sections.push({
+                        id: crypto.randomUUID(),
+                        type: type
+                    });
+                }
+                return { document: { ...state.document, pages: newPages } };
+            }),
+
+            moveSection: (fromPageIndex, toPageIndex, dragIndex, hoverIndex) => set((state) => {
+                const newPages = JSON.parse(JSON.stringify(state.document.pages)); // Deep clone
+                const sourcePage = newPages.find((p: any) => p.pageIndex === fromPageIndex);
+                const targetPage = newPages.find((p: any) => p.pageIndex === toPageIndex);
+
+                if (sourcePage && targetPage) {
+                    const [movedSection] = sourcePage.sections.splice(dragIndex, 1);
+                    targetPage.sections.splice(hoverIndex, 0, movedSection);
+                }
+
+                return { document: { ...state.document, pages: newPages } };
+            }),
+
+            removeSectionFromPage: (pageIndex, sectionId) => set((state) => {
+                const newPages = [...state.document.pages];
+                const page = newPages.find(p => p.pageIndex === pageIndex);
+                if (page) {
+                    page.sections = page.sections.filter(s => s.id !== sectionId);
+                }
+                return { document: { ...state.document, pages: newPages } };
+            })
         }),
         {
             name: 'resume-storage',

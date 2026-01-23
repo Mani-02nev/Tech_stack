@@ -2,6 +2,34 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@700;800;900&display=swap');
 
 @theme {
+  /* Gamma Green Theme */
+  --color-gamma-50: #f0fdf4;
+  --color-gamma-100: #dcfce7;
+  --color-gamma-200: #bbf7d0;
+  --color-gamma-300: #86efac;
+  --color-gamma-400: #4ade80;
+  --color-gamma-500: #22C55E;
+  --color-gamma-600: #16A34A;
+  --color-gamma-700: #15803d;
+  --color-gamma-800: #166534;
+  --color-gamma-900: #14532d;
+
+  /* Dark Backgrounds */
+  --color-dark-primary: #0B0F14;
+  --color-dark-secondary: #111827;
+  --color-dark-card: #0F172A;
+  --color-dark-hover: #1E293B;
+
+  /* Text Colors - Define as color utilities */
+  --color-text-primary: #E5E7EB;
+  --color-text-secondary: #9CA3AF;
+  --color-text-muted: #6B7280;
+
+  /* Border Colors - Define as color utilities */
+  --color-border-default: rgba(34, 197, 94, 0.25);
+  --color-border-light: rgba(255, 255, 255, 0.1);
+
+  /* Legacy Primary Colors */
   --color-primary-50: #f5f7ff;
   --color-primary-100: #ebf0fe;
   --color-primary-200: #ced9fd;
@@ -14,6 +42,7 @@
   --color-primary-900: #1d326e;
   --color-primary-950: #172a5a;
 
+  /* Fonts */
   --font-inter: 'Inter', sans-serif;
   --font-lora: 'Lora', serif;
   --font-montserrat: 'Montserrat', sans-serif;
@@ -24,8 +53,9 @@
     scroll-behavior: smooth;
   }
 
+  /* Dark Mode Default */
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply bg-dark-primary text-text-primary antialiased;
     font-family: 'Inter', sans-serif;
   }
 
@@ -40,33 +70,80 @@
   .font-montserrat {
     font-family: 'Montserrat', sans-serif;
   }
+
+  /* Smooth transitions for all interactive elements */
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    @apply transition-all duration-200;
+  }
 }
 
 @layer utilities {
+
+  /* Dark Mode Custom Scrollbar */
   .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
+    width: 8px;
+    height: 8px;
   }
 
   .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #e2e8f0;
+    background: rgba(15, 23, 42, 0.5);
     border-radius: 10px;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #cbd5e1;
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(34, 197, 94, 0.3);
+    border-radius: 10px;
+    border: 2px solid transparent;
   }
 
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 197, 94, 0.5);
+  }
+
+  /* Dark Glassmorphism */
   .glass-card {
-    background: rgba(255, 255, 255, 0.7);
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(34, 197, 94, 0.15);
+  }
+
+  .glass-card-light {
+    background: rgba(17, 24, 39, 0.6);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
+  /* Premium Card */
+  .premium-card {
+    @apply bg-dark-card border border-border-default rounded-2xl;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Gamma Glow Effect */
+  .gamma-glow {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+  }
+
+  .gamma-glow-lg {
+    box-shadow: 0 0 40px rgba(34, 197, 94, 0.4);
+  }
+
+  /* Dark Shadow Effects */
+  .shadow-dark-lg {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .shadow-gamma {
+    box-shadow: 0 4px 16px rgba(34, 197, 94, 0.25);
+  }
+
+  /* No Scrollbar */
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
@@ -75,11 +152,22 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-gamma-400 to-gamma-600 bg-clip-text text-transparent;
+  }
+
+  /* Hover Scale */
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-102;
+  }
 }
 
+/* A4 Resume Print Styles - CRITICAL FOR PDF EXPORT */
 @media print {
   @page {
-    size: A4;
+    size: A4 portrait;
     margin: 0mm !important;
   }
 
@@ -92,11 +180,13 @@
     background: white !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+    color-adjust: exact !important;
   }
 
-  /* Clear any UI-only transforms or scaling when printing */
+  /* Remove all UI transforms and ensure A4 dimensions */
   .print-resume-container,
   .resume-content,
+  .resume-preview-wrapper,
   [class*="scale-"],
   [style*="transform"] {
     transform: none !important;
@@ -105,30 +195,39 @@
     padding: 0 !important;
     width: 210mm !important;
     min-height: 297mm !important;
+    max-width: 210mm !important;
     position: static !important;
     overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
   }
 
   .react-to-print-container {
     padding: 0 !important;
     margin: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
   }
 
+  /* Hide UI elements */
   nav,
   button,
   .no-print,
-  .page-indicator {
+  .page-indicator,
+  .zoom-controls,
+  .template-switcher,
+  footer {
     display: none !important;
   }
 
+  /* Ensure resume content is visible */
   .resume-content {
-    box-shadow: none !important;
-    border: none !important;
-    display: flex !important;
-    flex-direction: column !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
 
-  /* Force page breaks to be respected */
+  /* Page break control */
   section,
   .resume-section,
   .experience-item,
@@ -136,13 +235,22 @@
   .project-item {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
-    margin-bottom: 5mm;
   }
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4,
+  h5,
+  h6 {
     page-break-after: avoid !important;
     break-after: avoid !important;
+  }
+
+  /* Ensure colors print correctly */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
   }
 }

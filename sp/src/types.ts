@@ -58,7 +58,17 @@ export interface ResumeData {
     customSections: CustomSection[];
 }
 
-export type TemplateType = 'professional' | 'tech' | 'fresher' | 'modern' | 'creative' | 'minimal' | 'executive' | 'elegant' | 'academic';
+export type TemplateType =
+    // Corporate / MNC (4)
+    | 'professional' | 'corporate-clean' | 'executive-two-column' | 'classic-hr'
+    // FAANG / Tech (4)
+    | 'tech' | 'silicon-valley' | 'engineer-focused' | 'metrics-first'
+    // Student / Fresher (4)
+    | 'fresher' | 'education-first' | 'internship-focused' | 'compact-one-page'
+    // Creative / Brand (4)
+    | 'creative' | 'visual-hierarchy' | 'portfolio-friendly' | 'designer-layout'
+    // Executive / Leadership (4)
+    | 'executive' | 'minimal' | 'elegant' | 'academic';
 
 export interface ATSResult {
     score: number;
@@ -72,4 +82,45 @@ export interface JDMatchResult {
     matchingSkills: string[];
     missingSkills: string[];
     recommendations: string;
+}
+
+export type PageType = 'PRIMARY' | 'CONTINUATION';
+
+export type SectionType =
+    | 'personal-info'
+    | 'summary'
+    | 'experience'
+    | 'education'
+    | 'projects'
+    | 'skills'
+    | 'certifications'
+    | 'languages'
+    | 'awards'
+    | 'interests'
+    | 'volunteer'
+    | 'custom';
+
+export interface SectionConfig {
+    id: string;
+    type: SectionType;
+    title?: string;
+    itemIds?: string[];
+}
+
+export interface PageConfig {
+    pageIndex: number;
+    pageType: PageType;
+    sections: SectionConfig[];
+}
+
+export interface ResumeDocument {
+    templateId: string;
+    globalStyles: {
+        fontFamily: string;
+        fontSize: string;
+        accentColor: string;
+        lineHeight: number;
+        sectionSpacing: number;
+    };
+    pages: PageConfig[];
 }
