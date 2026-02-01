@@ -1,227 +1,145 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { Layers, Zap, Database, Server, PenTool, Layout, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const AboutPage = () => {
-    const learningTopics = [
+    const curriculum = [
         {
-            icon: '⚛️',
+            icon: Layers,
             title: 'React Fundamentals',
-            description: 'Master components, props, state, and hooks',
+            description: 'Deep dive into Virtual DOM, Reconciliation, and Component Lifecycle.',
         },
         {
-            icon: '🎨',
-            title: 'Modern UI Development',
-            description: 'Build beautiful interfaces with Tailwind CSS',
+            icon: PenTool,
+            title: 'Modern UI Systems',
+            description: 'Architecture scalable design systems with Tailwind CSS.',
         },
         {
-            icon: '🔄',
-            title: 'State Management',
-            description: 'Learn Context API and advanced patterns',
+            icon: Zap,
+            title: 'Advanced State',
+            description: 'Mastering Context API, Reducers, and custom hooks.',
         },
         {
-            icon: '🌐',
-            title: 'API Integration',
-            description: 'Fetch and manage data from REST APIs',
+            icon: Database,
+            title: 'Data Integration',
+            description: 'Robust API handling, optimistic updates, and caching.',
         },
         {
-            icon: '🚀',
-            title: 'Deployment',
-            description: 'Deploy your apps to production platforms',
+            icon: Server,
+            title: 'Production Deployment',
+            description: 'CI/CD pipelines, Vercel deployment, and monitoring.',
         },
         {
-            icon: '💡',
-            title: 'Best Practices',
-            description: 'Industry-standard code patterns and optimization',
+            icon: Layout,
+            title: 'Project Architecture',
+            description: 'Folder structure and patterns for large-scale apps.',
         },
     ];
 
     const projects = [
-        'Todo Application with CRUD operations',
-        'Weather App with API integration',
-        'E-commerce Product Catalog',
-        'Portfolio Website',
-        'Blog Platform',
-        'Chat Application UI',
-        'Dashboard with Charts',
-        'Image Gallery with Filters',
-        'Calculator App',
-        'Quiz Application',
-        'Movie Search App',
-        'Recipe Finder',
-        'Expense Tracker',
-        'Notes App with Local Storage',
-        'Music Player Interface',
-        'Social Media Feed',
-        'Authentication Forms',
-        'Landing Pages',
-        'Admin Panel',
-        'And many more...',
+        'Enterprise Dashboard with Recharts',
+        'SaaS Landing Page with Framer Motion',
+        'Full-featured E-commerce Platform',
+        'Real-time Chat Application',
+        'Task Management System (Kanban)',
+        'Content Management System (CMS)',
+        'Authentication System & Dashboard',
+        'Social Media Feed with Infinite Scroll',
     ];
 
-    const whoShouldAttend = [
-        {
-            icon: '🎓',
-            title: 'Students',
-            description: 'College students wanting to learn modern web development',
-        },
-        {
-            icon: '💼',
-            title: 'Working Professionals',
-            description: 'Developers looking to upskill in React',
-        },
-        {
-            icon: '🔰',
-            title: 'Beginners',
-            description: 'Anyone with basic HTML, CSS, JavaScript knowledge',
-        },
-        {
-            icon: '🚀',
-            title: 'Career Switchers',
-            description: 'Professionals transitioning to tech careers',
-        },
-    ];
+    const fadeInUp = {
+        hidden: { opacity: 0, y: 10 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+    };
 
-    const containerVariants = {
+    const staggerContainer = {
         hidden: { opacity: 0 },
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.1,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: {
-            y: 0,
-            opacity: 1,
-            transition: { duration: 0.5 },
-        },
+                staggerChildren: 0.08
+            }
+        }
     };
 
     return (
-        <div className="min-h-screen pt-20">
-            <section className="section-container">
+        <div className="min-h-screen pt-24 pb-20 bg-gray-50">
+            <div className="layout-container">
                 <motion.div
-                    variants={containerVariants}
                     initial="hidden"
                     animate="visible"
+                    variants={staggerContainer}
+                    className="space-y-24"
                 >
                     {/* Header */}
-                    <motion.div variants={itemVariants} className="text-center mb-16">
-                        <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                            <span className="gradient-text">About This Webinar</span>
-                        </h1>
-                        <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                            A comprehensive introduction to React development with hands-on learning
-                            and real-world project building
-                        </p>
-                    </motion.div>
+                    <div className="max-w-3xl mx-auto text-center space-y-6">
+                        <motion.h1 variants={fadeInUp} className="heading-xl">
+                            Curriculum & <br />
+                            <span className="text-brand-600">Program Structure</span>
+                        </motion.h1>
+                        <motion.p variants={fadeInUp} className="text-body-lg">
+                            We don't teach syntax; we teach engineering. This program is designed to bridge the gap between documentation and real-world application.
+                        </motion.p>
+                    </div>
 
-                    {/* What You'll Learn */}
-                    <motion.div variants={itemVariants} className="mb-16">
-                        <h2 className="text-3xl font-bold mb-8 text-center gradient-text">
-                            What You'll Learn
-                        </h2>
+                    {/* Core Curriculum Grid */}
+                    <motion.div variants={fadeInUp} className="space-y-12">
+                        <div className="flex items-center gap-4 border-b border-gray-200 pb-6">
+                            <h2 className="heading-lg text-2xl">Core Modules</h2>
+                            <div className="h-px flex-1 bg-gray-200"></div>
+                        </div>
+
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {learningTopics.map((topic, index) => (
-                                <motion.div
-                                    key={index}
-                                    whileHover={{ scale: 1.05, y: -5 }}
-                                    className="glass-card p-6 hover:glow-purple transition-all duration-300"
-                                >
-                                    <div className="text-5xl mb-4">{topic.icon}</div>
-                                    <h3 className="text-xl font-semibold mb-2 text-white">{topic.title}</h3>
-                                    <p className="text-gray-400">{topic.description}</p>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-
-                    {/* 20+ Projects */}
-                    <motion.div variants={itemVariants} className="mb-16">
-                        <div className="glass-card p-8 md:p-12">
-                            <h2 className="text-3xl font-bold mb-6 text-center gradient-text">
-                                20+ Real-World React Applications
-                            </h2>
-                            <p className="text-gray-300 text-center mb-8 max-w-2xl mx-auto">
-                                Get hands-on experience building diverse projects that you can add to your portfolio
-                            </p>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {projects.map((project, index) => (
-                                    <motion.div
-                                        key={index}
-                                        initial={{ opacity: 0, x: -20 }}
-                                        animate={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: index * 0.05 }}
-                                        className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-all"
-                                    >
-                                        <span className="text-purple-400">✓</span>
-                                        <span className="text-gray-300">{project}</span>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    {/* Who Should Attend */}
-                    <motion.div variants={itemVariants} className="mb-16">
-                        <h2 className="text-3xl font-bold mb-8 text-center gradient-text">
-                            Who Should Attend?
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                            {whoShouldAttend.map((audience, index) => (
-                                <motion.div
-                                    key={index}
-                                    whileHover={{ scale: 1.05, y: -5 }}
-                                    className="glass-card p-6 text-center hover:glow-purple transition-all duration-300"
-                                >
-                                    <div className="text-5xl mb-4">{audience.icon}</div>
-                                    <h3 className="text-xl font-semibold mb-2 text-white">{audience.title}</h3>
-                                    <p className="text-gray-400 text-sm">{audience.description}</p>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-
-                    {/* About Mentor */}
-                    <motion.div variants={itemVariants} className="mb-16">
-                        <div className="glass-card p-8 md:p-12 max-w-4xl mx-auto">
-                            <h2 className="text-3xl font-bold mb-6 text-center gradient-text">
-                                About Your Mentor
-                            </h2>
-                            <div className="text-center">
-                                <div className="w-24 h-24 bg-gradient-to-br from-purple-600 to-pink-600 rounded-full mx-auto mb-6 flex items-center justify-center">
-                                    <span className="text-4xl font-bold text-white">M</span>
+                            {curriculum.map((item, idx) => (
+                                <div key={idx} className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm hover:border-brand-200 hover:shadow-md transition-all duration-300 group">
+                                    <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-6 text-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                                        <item.icon size={20} />
+                                    </div>
+                                    <h3 className="text-lg font-bold text-gray-900 mb-3">{item.title}</h3>
+                                    <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
                                 </div>
-                                <h3 className="text-2xl font-bold text-white mb-2">Mani</h3>
-                                <p className="text-purple-400 mb-4">Self-taught React Developer</p>
-                                <p className="text-gray-300 max-w-2xl mx-auto leading-relaxed">
-                                    A passionate student and self-taught React developer who believes in learning by building.
-                                    With hands-on experience in creating real-world applications, Mani understands the challenges
-                                    beginners face and knows how to make complex concepts simple and practical.
-                                </p>
-                            </div>
+                            ))}
                         </div>
                     </motion.div>
 
-                    {/* CTA Section */}
-                    <motion.div variants={itemVariants} className="text-center">
-                        <div className="glass-card p-8 md:p-12 bg-gradient-to-r from-purple-900/30 to-pink-900/30 border-purple-500/30">
-                            <h2 className="text-3xl md:text-4xl font-bold mb-4 gradient-text">
-                                Ready to Start Your React Journey?
-                            </h2>
-                            <p className="text-xl text-gray-300 mb-8">
-                                Join us for this free live webinar and take the first step towards mastering React
-                            </p>
-                            <Link to="/register" className="btn-primary inline-block">
-                                Register Now - Limited Seats! 🚀
-                            </Link>
+                    {/* Outcome Projects */}
+                    <motion.div variants={fadeInUp} className="space-y-12">
+                        <div className="flex items-center gap-4 border-b border-gray-200 pb-6">
+                            <h2 className="heading-lg text-2xl">Portfolio Outcomes</h2>
+                            <div className="h-px flex-1 bg-gray-200"></div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div className="space-y-6">
+                                <p className="text-body-lg">
+                                    You will build 20+ applications, ranging from simple utilities to complex systems.
+                                    By the end, you'll have 8 distinct "Hero Projects" for your portfolio.
+                                </p>
+                                <div className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        {projects.map((project, idx) => (
+                                            <div key={idx} className="flex items-start gap-3">
+                                                <CheckCircle2 className="w-5 h-5 text-brand-600 mt-0.5 flex-shrink-0" />
+                                                <span className="text-gray-700 text-sm font-medium">{project}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="bg-white p-8 flex flex-col justify-center items-center text-center space-y-6 border border-gray-200 rounded-xl shadow-sm">
+                                <h3 className="text-2xl font-bold text-gray-900">Ready to Engineer?</h3>
+                                <p className="text-gray-600">
+                                    Stop watching tutorials. Start writing code that ships.
+                                </p>
+                                <Link to="/register" className="btn-primary w-full sm:w-auto hover:shadow-lg hover:shadow-brand-500/20">
+                                    Secure Your Spot
+                                    <ArrowRight className="ml-2 w-4 h-4 ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                                </Link>
+                            </div>
                         </div>
                     </motion.div>
                 </motion.div>
-            </section>
+            </div>
         </div>
     );
 };

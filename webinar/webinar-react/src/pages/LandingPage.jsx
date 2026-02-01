@@ -1,219 +1,152 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { ArrowRight, CheckCircle2, Zap, Trophy, Users, Star } from 'lucide-react';
+import AmbientBackground from '../components/AmbientBackground';
 import CountdownTimer from '../components/CountdownTimer';
 
 const LandingPage = () => {
-    const [seatsData, setSeatsData] = useState(null);
-
-    useEffect(() => {
-        fetchSeatsData();
-    }, []);
-
-    const fetchSeatsData = async () => {
-        try {
-            const response = await fetch('/api/seats');
-            const data = await response.json();
-            setSeatsData(data);
-        } catch (error) {
-            console.error('Error fetching seats:', error);
-        }
-    };
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.2,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: {
-            y: 0,
-            opacity: 1,
-            transition: { duration: 0.5 },
-        },
-    };
-
-    const highlights = [
-        {
-            icon: '🗣️',
-            title: 'Tamil Language',
-            description: 'Learn in your native language',
-        },
-        {
-            icon: '📜',
-            title: 'E-Certificate',
-            description: 'Get certified after completion',
-        },
-        {
-            icon: '🎥',
-            title: 'Live Session',
-            description: 'Interactive live webinar',
-        },
-        {
-            icon: '⚛️',
-            title: '20+ Projects',
-            description: 'Real-world React applications',
-        },
-    ];
-
     return (
-        <div className="min-h-screen pt-20">
-            {/* Hero Section */}
-            <section className="section-container">
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                    className="text-center"
-                >
-                    {/* Badge */}
-                    <motion.div variants={itemVariants} className="inline-block mb-6">
-                        <div className="glass-card px-6 py-2 inline-flex items-center space-x-2">
-                            <span className="relative flex h-3 w-3">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-3 w-3 bg-purple-500"></span>
+        <div className="relative min-h-screen bg-dark-bg text-white overflow-hidden">
+            <AmbientBackground />
+
+            {/* HERO SECTION */}
+            <section className="relative z-10 pt-40 pb-32">
+                <div className="layout-container grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <motion.div
+                        initial={{ opacity: 0, x: -50 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, ease: "easeOut" }}
+                        className="space-y-8"
+                    >
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-300 text-sm font-semibold tracking-wide uppercase">
+                            <span className="relative flex h-2 w-2">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
                             </span>
-                            <span className="text-sm font-medium">Live Webinar • Feb 8, 2026</span>
+                            Live Global Session
+                        </div>
+
+                        <h1 className="heading-xl">
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-brand-500">React Roadmap</span> Webinar
+                        </h1>
+
+                        <p className="text-body-lg text-gray-400 max-w-xl">
+                            Join the elite developer network. Build enterprise-grade applications with advanced patterns, performance optimization, and scalable architecture.
+                        </p>
+
+                        <div className="flex flex-wrap gap-4">
+                            <Link to="/register" className="btn-primary group">
+                                <span className="relative z-10 flex items-center gap-2">
+                                    Reserve Your Spot <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                                </span>
+                            </Link>
+                            <a href="#details" className="btn-outline">
+                                View Curriculum
+                            </a>
+                        </div>
+
+                        <div className="pt-8 border-t border-white/10">
+                            <CountdownTimer />
                         </div>
                     </motion.div>
 
-                    {/* Main Heading */}
-                    <motion.h1
-                        variants={itemVariants}
-                        className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
-                    >
-                        <span className="gradient-text">React Mastery Webinar</span>
-                        <br />
-                        <span className="text-white">Build 20+ Real World Apps</span>
-                    </motion.h1>
+                    {/* Right Side Visual/3D Placeholder */}
+                    <div className="hidden lg:block relative h-[600px]">
+                        {/* The AmbientBackground handles the visuals, this space reserves layout */}
+                    </div>
+                </div>
+            </section>
 
-                    {/* Mentor Info */}
-                    <motion.div variants={itemVariants} className="mb-8">
-                        <p className="text-xl md:text-2xl text-gray-300 mb-2">
-                            Learn from <span className="text-purple-400 font-semibold">Mani</span>
-                        </p>
-                        <p className="text-gray-400">
-                            Self-taught React Developer • Student • Real-world Project Builder
-                        </p>
-                    </motion.div>
+            {/* STATS GLASS STRIP */}
+            <div id="details" className="relative z-20 py-10 border-y border-white/5 bg-white/[0.02] backdrop-blur-sm">
+                <div className="layout-container grid grid-cols-2 md:grid-cols-4 gap-8">
+                    {[
+                        { label: 'Date', value: 'Feb 15, 2026' },
+                        { label: 'Time', value: '7:00 PM IST' },
+                        { label: 'Platform', value: 'Google Meet' },
+                        { label: 'Cost', value: 'Free for Students' }
+                    ].map((item, i) => (
+                        <div key={i} className="text-center md:text-left">
+                            <p className="text-xs uppercase tracking-widest text-gray-500 font-bold mb-1">{item.label}</p>
+                            <p className="text-lg md:text-xl font-heading font-bold text-white">{item.value}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
 
-                    {/* Countdown Timer */}
-                    <motion.div variants={itemVariants} className="mb-12">
-                        <h3 className="text-lg md:text-xl text-gray-300 mb-6">Webinar Starts In:</h3>
-                        <CountdownTimer />
-                    </motion.div>
+            {/* WHY CHOOSE US */}
+            <section className="relative z-10 py-32">
+                <div className="layout-container">
+                    <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
+                        <h2 className="heading-lg">Why Top Developers Choose NeoTech</h2>
+                        <p className="text-gray-400 text-lg">Detailed, production-focused training that goes beyond the basics.</p>
+                    </div>
 
-                    {/* CTA Buttons */}
-                    <motion.div
-                        variants={itemVariants}
-                        className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
-                    >
-                        <Link to="/register" className="btn-primary w-full sm:w-auto">
-                            Register Now - It's Free! 🚀
-                        </Link>
-                        <Link to="/about" className="btn-secondary w-full sm:w-auto">
-                            Learn More
-                        </Link>
-                    </motion.div>
-
-                    {/* Seats Availability */}
-                    {seatsData && (
-                        <motion.div variants={itemVariants} className="mb-12">
-                            <div className="glass-card inline-block px-6 py-3">
-                                <p className="text-sm text-gray-300">
-                                    {seatsData.isFull ? (
-                                        <span className="text-red-400 font-semibold">🔴 All Seats Full!</span>
-                                    ) : (
-                                        <>
-                                            <span className="text-green-400 font-semibold">
-                                                {seatsData.availableSeats} Seats Available
-                                            </span>
-                                            <span className="text-gray-500 mx-2">•</span>
-                                            <span className="text-gray-400">
-                                                {seatsData.registeredSeats}/{seatsData.totalSeats} Registered
-                                            </span>
-                                        </>
-                                    )}
-                                </p>
-                            </div>
-                        </motion.div>
-                    )}
-
-                    {/* Webinar Details */}
-                    <motion.div variants={itemVariants} className="glass-card p-8 max-w-3xl mx-auto mb-16">
-                        <h3 className="text-2xl font-bold mb-6 gradient-text">Webinar Details</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
-                            <div className="flex items-start space-x-3">
-                                <span className="text-2xl">📅</span>
-                                <div>
-                                    <p className="font-semibold text-white">Date</p>
-                                    <p className="text-gray-400">February 8, 2026</p>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {[
+                            { icon: Trophy, title: 'Industry Recognized', desc: 'Curriculum designed by ex-Meta & Google engineers.', color: 'text-yellow-400' },
+                            { icon: Zap, title: 'Production Ready', desc: 'Learn to ship code that handles millions of users.', color: 'text-brand-400' },
+                            { icon: Users, title: 'Elite Network', desc: 'Join a community of ambitious 10x developers.', color: 'text-green-400' },
+                        ].map((feature, i) => (
+                            <motion.div
+                                key={i}
+                                whileHover={{ y: -10 }}
+                                className="card-glass p-8 space-y-6 group"
+                            >
+                                <div className={`w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center ${feature.color} group-hover:scale-110 transition-transform duration-300`}>
+                                    <feature.icon size={28} />
                                 </div>
+                                <h3 className="text-2xl font-bold font-heading">{feature.title}</h3>
+                                <p className="text-gray-400 leading-relaxed">{feature.desc}</p>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* CERTIFICATE PREVIEW TEASER */}
+            <section className="relative z-10 py-24 bg-dark-bg">
+                <div className="layout-container">
+                    <div className="card-glass p-12 md:p-16 rounded-3xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-12">
+                        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-600/20 blur-[120px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
+
+                        <div className="max-w-xl space-y-6 relative z-10">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-bold uppercase tracking-wider">
+                                <Star size={12} fill="currentColor" /> Certified
                             </div>
-                            <div className="flex items-start space-x-3">
-                                <span className="text-2xl">⏰</span>
-                                <div>
-                                    <p className="font-semibold text-white">Time</p>
-                                    <p className="text-gray-400">7:00 PM - 8:00 PM IST</p>
-                                </div>
-                            </div>
-                            <div className="flex items-start space-x-3">
-                                <span className="text-2xl">🌐</span>
-                                <div>
-                                    <p className="font-semibold text-white">Mode</p>
-                                    <p className="text-gray-400">Live on Zoom</p>
-                                </div>
-                            </div>
-                            <div className="flex items-start space-x-3">
-                                <span className="text-2xl">⏱️</span>
-                                <div>
-                                    <p className="font-semibold text-white">Duration</p>
-                                    <p className="text-gray-400">1 Hour</p>
+                            <h2 className="heading-lg">Earn Your Credential</h2>
+                            <p className="text-gray-400 text-lg">
+                                Receive a verifiable certificate upon completion. Add it to your LinkedIn/Resume to showcase your advanced React architectural skills.
+                            </p>
+                            <Link to="/certificate-preview" className="btn-primary">
+                                Preview Certificate
+                            </Link>
+                        </div>
+
+                        <div className="relative z-10 w-full max-w-md hidden md:block">
+                            {/* Abstract representation of cert */}
+                            <div className="aspect-[4/3] bg-white rounded-lg shadow-2xl p-6 rotate-3 hover:rotate-0 transition-transform duration-500 scale-90 opacity-90 hover:opacity-100 hover:scale-100 origin-center text-dark-bg cursor-pointer">
+                                <div className="border border-gray-200 h-full p-6 flex flex-col items-center justify-center text-center space-y-4">
+                                    <div className="w-12 h-12 bg-dark-bg text-white rounded-full flex items-center justify-center font-bold text-xl">N</div>
+                                    <div className="h-1 w-20 bg-gray-200"></div>
+                                    <div className="h-4 w-3/4 bg-gray-100 rounded"></div>
+                                    <div className="h-2 w-1/2 bg-gray-50 rounded"></div>
                                 </div>
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
+                </div>
+            </section>
 
-                    {/* Key Highlights */}
-                    <motion.div variants={itemVariants}>
-                        <h3 className="text-3xl font-bold mb-8 gradient-text">Why Attend?</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                            {highlights.map((highlight, index) => (
-                                <motion.div
-                                    key={index}
-                                    whileHover={{ scale: 1.05, y: -5 }}
-                                    className="glass-card p-6 text-center hover:glow-purple transition-all duration-300"
-                                >
-                                    <div className="text-5xl mb-4">{highlight.icon}</div>
-                                    <h4 className="text-xl font-semibold mb-2 text-white">{highlight.title}</h4>
-                                    <p className="text-gray-400 text-sm">{highlight.description}</p>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-
-                    {/* Coming Soon Banner */}
-                    <motion.div
-                        variants={itemVariants}
-                        className="mt-16 glass-card p-8 bg-gradient-to-r from-purple-900/30 to-pink-900/30 border-purple-500/30"
-                    >
-                        <h3 className="text-2xl md:text-3xl font-bold mb-3 gradient-text">
-                            🎓 Coming Soon
-                        </h3>
-                        <p className="text-xl text-gray-300">
-                            1 Month React Master Class
-                        </p>
-                        <p className="text-gray-400 mt-2">
-                            Deep dive into React with comprehensive hands-on training
-                        </p>
-                    </motion.div>
-                </motion.div>
+            {/* FINAL CTA */}
+            <section className="relative z-10 py-32 text-center">
+                <div className="layout-container max-w-4xl space-y-8">
+                    <h2 className="heading-lg">Ready to Scale Your Career?</h2>
+                    <p className="text-xl text-gray-400">Limited seats available for the upcoming cohort.</p>
+                    <Link to="/register" className="btn-primary px-10 py-5 text-lg shadow-2xl shadow-brand-500/20">
+                        Secure Your Seat Now
+                    </Link>
+                </div>
             </section>
         </div>
     );

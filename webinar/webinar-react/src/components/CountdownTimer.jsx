@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 
 const CountdownTimer = () => {
-    const targetDate = new Date('2026-02-08T19:00:00+05:30'); // Feb 8, 7 PM IST
+    // Target Date: Feb 8, 2026, 19:00 IST
+    const targetDate = new Date('2026-02-15T19:00:00+05:30');
 
     const calculateTimeLeft = () => {
         const difference = targetDate - new Date();
-
         if (difference > 0) {
             return {
                 days: Math.floor(difference / (1000 * 60 * 60 * 24)),
@@ -15,7 +14,6 @@ const CountdownTimer = () => {
                 seconds: Math.floor((difference / 1000) % 60),
             };
         }
-
         return { days: 0, hours: 0, minutes: 0, seconds: 0 };
     };
 
@@ -25,35 +23,28 @@ const CountdownTimer = () => {
         const timer = setInterval(() => {
             setTimeLeft(calculateTimeLeft());
         }, 1000);
-
         return () => clearInterval(timer);
     }, []);
 
     const TimeBox = ({ value, label }) => (
-        <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="glass-card p-4 md:p-6 min-w-[80px] md:min-w-[100px]"
-        >
-            <div className="text-3xl md:text-5xl font-bold gradient-text">
-                {String(value).padStart(2, '0')}
+        <div className="flex flex-col items-center group">
+            <div className="card-glass px-4 py-4 md:px-6 md:py-5 min-w-[80px] md:min-w-[110px] flex items-center justify-center mb-3 group-hover:border-brand-500/30 transition-all">
+                <span className="text-3xl md:text-5xl font-bold text-white tabular-nums tracking-tight font-heading drop-shadow-lg">
+                    {String(value).padStart(2, '0')}
+                </span>
             </div>
-            <div className="text-xs md:text-sm text-gray-400 mt-2 uppercase tracking-wider">
+            <span className="text-xs font-bold text-[var(--text-tertiary)] uppercase tracking-[0.2em] group-hover:text-brand-400 transition-colors">
                 {label}
-            </div>
-        </motion.div>
+            </span>
+        </div>
     );
 
     return (
-        <div className="flex gap-3 md:gap-4 justify-center items-center flex-wrap">
+        <div className="flex items-start justify-center gap-4 md:gap-6">
             <TimeBox value={timeLeft.days} label="Days" />
-            <div className="text-3xl md:text-5xl text-purple-500 font-bold">:</div>
             <TimeBox value={timeLeft.hours} label="Hours" />
-            <div className="text-3xl md:text-5xl text-purple-500 font-bold">:</div>
-            <TimeBox value={timeLeft.minutes} label="Minutes" />
-            <div className="text-3xl md:text-5xl text-purple-500 font-bold">:</div>
-            <TimeBox value={timeLeft.seconds} label="Seconds" />
+            <TimeBox value={timeLeft.minutes} label="Mins" />
+            <TimeBox value={timeLeft.seconds} label="Secs" />
         </div>
     );
 };

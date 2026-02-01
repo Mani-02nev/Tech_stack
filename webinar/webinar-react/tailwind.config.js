@@ -1,46 +1,56 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        purple: {
-          50: '#faf5ff',
-          100: '#f3e8ff',
-          200: '#e9d5ff',
-          300: '#d8b4fe',
-          400: '#c084fc',
-          500: '#a855f7',
-          600: '#9333ea',
-          700: '#7e22ce',
-          800: '#6b21a8',
-          900: '#581c87',
-          950: '#3b0764',
+    content: [
+        "./index.html",
+        "./src/**/*.{js,ts,jsx,tsx}",
+    ],
+    theme: {
+        extend: {
+            fontFamily: {
+                heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+                body: ['Inter', 'sans-serif'],
+            },
+            colors: {
+                brand: {
+                    50: '#FDF2F8',
+                    100: '#FCE7F3',
+                    200: '#FBCFE8',
+                    300: '#F9A8D4',
+                    400: '#F472B6', // Soft Pink
+                    500: '#EC4899', // Primary Pink (Neon)
+                    600: '#DB2777',
+                    700: '#BE185D',
+                    800: '#9D174D',
+                    900: '#831843',
+                    950: '#500724',
+                },
+                dark: {
+                    bg: '#0A0A0A',      // Deepest Black
+                    surface: '#121212', // Dark Charcoal
+                    card: '#18181B',    // Lighter Charcoal
+                    border: '#27272A',  // Subtle Border
+                },
+            },
+            backgroundImage: {
+                'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                'hero-glow': 'conic-gradient(from 180deg at 50% 50%, #0A0A0A 0deg, #18181B 180deg, #0A0A0A 360deg)',
+            },
+            animation: {
+                'spin-slow': 'spin 12s linear infinite',
+                'float': 'float 6s ease-in-out infinite',
+                'pulse-glow': 'pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+                float: {
+                    '0%, 100%': { transform: 'translateY(0)' },
+                    '50%': { transform: 'translateY(-15px)' },
+                },
+                'pulse-glow': {
+                    '0%, 100%': { opacity: '1', boxShadow: '0 0 20px rgba(236, 72, 153, 0.2)' },
+                    '50%': { opacity: '0.8', boxShadow: '0 0 30px rgba(236, 72, 153, 0.4)' },
+                }
+            }
         },
-      },
-      fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.5s ease-in-out',
-        'slide-up': 'slideUp 0.5s ease-out',
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { transform: 'translateY(20px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
-      },
     },
-  },
-  plugins: [],
+    plugins: [],
 }
