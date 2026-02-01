@@ -14,7 +14,9 @@ const Footer = () => {
                             <div className="w-8 h-8 bg-brand-600/20 text-brand-500 rounded-lg flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-colors">
                                 <Zap size={18} fill="currentColor" />
                             </div>
-                            <span className="text-xl font-heading font-bold text-white">Times Tech</span>
+                            <span className="text-xl font-heading font-bold text-white tracking-wide uppercase group-hover:text-brand-500 transition-colors">
+                                Times Tech Pvt Ltd
+                            </span>
                         </a>
                         <p className="text-gray-400 text-sm leading-relaxed">
                             Premier Tech Learning Platform. Detailed guidance for Frontend, React, and No-Code careers.
@@ -56,9 +58,9 @@ const Footer = () => {
                 </div>
 
                 <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-                    <p className="text-gray-500 text-sm">© 2026 Times Tech Inc. All rights reserved.</p>
+                    <p className="text-gray-500 text-sm">© 2026 Times Tech Pvt Ltd. All rights reserved.</p>
                     <p className="text-gray-500 text-sm flex items-center gap-1">
-                        Made with <Heart size={14} className="text-red-500 fill-red-500" /> by NeoTech Team
+                        Made with <Heart size={14} className="text-red-500 fill-red-500" /> by Times Tech Team
                     </p>
                 </div>
             </div>
